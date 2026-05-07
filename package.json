@@ -1,0 +1,36 @@
+{
+  "name": "accounting-app",
+  "version": "0.1.0",
+  "description": "個人事業主用会計アプリ",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "node -e \"delete process.env.ELECTRON_RUN_AS_NODE; const {execSync}=require('child_process'); execSync('electron-vite dev',{stdio:'inherit',env:process.env})\"",
+    "build": "node -e \"delete process.env.ELECTRON_RUN_AS_NODE; const {execSync}=require('child_process'); execSync('electron-vite build',{stdio:'inherit',env:process.env})\"",
+    "preview": "electron-vite preview",
+    "build:win": "npm run build && electron-builder --win"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "cross-env": "^10.1.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^5.0.0",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "build": {
+    "appId": "com.koichi.accounting-app",
+    "productName": "会計アプリ",
+    "directories": {
+      "output": "release"
+    }
+  }
+}
