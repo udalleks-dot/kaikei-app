@@ -1,11 +1,12 @@
 import { useState, useRef } from 'react'
 
-const CATEGORIES = [
+const BUSINESS_CATEGORIES = [
   '売上', '雑収入',
   '仕入', '外注費', '給料賃金', '地代家賃', '水道光熱費',
   '通信費', '交通費', '接待交際費', '広告宣伝費', '消耗品費',
   '修繕費', '保険料', '租税公課', '雑費'
 ]
+const EXCLUDED_CATEGORIES = ['事業主貸', '事業主借', '振替']
 
 interface Props {
   onSaved: () => void
@@ -235,7 +236,12 @@ export default function TransactionForm({ onSaved, onCancel, initial }: Props) {
         <div style={{ flex: 1 }}>
           <label style={label}>カテゴリ</label>
           <select value={category} onChange={e => setCategory(e.target.value)} style={{ width: '100%' }}>
-            {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+            <optgroup label="── 事業収支">
+              {BUSINESS_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+            </optgroup>
+            <optgroup label="── 会計対象外">
+              {EXCLUDED_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+            </optgroup>
           </select>
         </div>
       </div>

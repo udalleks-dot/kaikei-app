@@ -62,9 +62,13 @@ export function deleteTransaction(id: number): void {
   saveDatabase()
 }
 
+export const EXCLUDED_CATEGORIES = ['事業主貸', '事業主借', '振替']
+
 export function getSummary(year: number): { month: string; type: string; total: number }[] {
   const map: Record<string, Record<string, number>> = {}
-  for (const t of data.transactions.filter(tx => tx.date.startsWith(String(year)))) {
+  for (const t of data.transactions.filter(
+    tx => tx.date.startsWith(String(year)) && !EXCLUDED_CATEGORIES.includes(tx.category)
+  )) {
     const month = t.date.slice(5, 7)
     if (!map[month]) map[month] = {}
     map[month][t.type] = (map[month][t.type] ?? 0) + t.amount

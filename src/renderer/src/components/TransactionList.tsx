@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import TransactionForm from './TransactionForm'
 
+const EXCLUDED_CATEGORIES = ['事業主貸', '事業主借', '振替']
+
 interface Transaction {
   id: number
   date: string
@@ -32,8 +34,9 @@ export default function TransactionList({ year, month, refresh, onRefresh }: Pro
     onRefresh()
   }
 
-  const totalIncome = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0)
-  const totalExpense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0)
+  const business = transactions.filter(t => !EXCLUDED_CATEGORIES.includes(t.category))
+  const totalIncome = business.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0)
+  const totalExpense = business.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0)
   const fmt = (n: number) => n.toLocaleString('ja-JP')
 
   return (
@@ -75,13 +78,15 @@ export default function TransactionList({ year, month, refresh, onRefresh }: Pro
             {transactions.length === 0 && (
               <tr><td colSpan={7} style={{ textAlign: 'center', color: '#aaa', padding: 32 }}>取引がありません</td></tr>
             )}
-            {transactions.map(t => (
-              <tr key={t.id}>
+            {transactions.map(t => {
+              const isExcluded = EXCLUDED_CATEGORIES.includes(t.category)
+              return (
+              <tr key={t.id} style={{ opacity: isExcluded ? 0.45 : 1 }}>
                 <td style={{ color: '#666', whiteSpace: 'nowrap' }}>{t.date}</td>
                 <td>{t.description}</td>
                 <td><span style={{
-                  background: t.type === 'income' ? '#e8f5e9' : '#fce4ec',
-                  color: t.type === 'income' ? '#2e7d32' : '#c62828',
+                  background: isExcluded ? '#f0f0f0' : t.type === 'income' ? '#e8f5e9' : '#fce4ec',
+                  color: isExcluded ? '#888' : t.type === 'income' ? '#2e7d32' : '#c62828',
                   padding: '2px 8px', borderRadius: 4, fontSize: 12
                 }}>{t.category}</span></td>
                 <td style={{ textAlign: 'right', color: '#27ae60', fontWeight: 600 }}>
@@ -98,7 +103,8 @@ export default function TransactionList({ year, month, refresh, onRefresh }: Pro
                   </div>
                 </td>
               </tr>
-            ))}
+              )
+            })}
           </tbody>
         </table>
       </div>
